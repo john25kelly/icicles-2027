@@ -40,6 +40,7 @@ td.empty { height: 110px; text-align: center; color: var(--muted); }
 .competitors-card { margin-bottom: 20px; }
 .rota-card { margin-bottom: 40px; }
 .rota-table { min-width: 980px; }
+.grub-table { min-width: 820px; }
 .rota-table td { vertical-align: top; }
 .rota-table td strong { display: block; margin-bottom: 5px; }
 .rota-table td small { display: block; color: var(--muted); line-height: 1.4; }

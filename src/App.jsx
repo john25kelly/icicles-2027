@@ -18,6 +18,14 @@ const rota = [
   { date: 'Sun 7 Feb', committee: 'Oliver Reed', crew1: 'John Kelly', crew2: 'Ella Morgan', orangeHelm: 'Thomas Blake', orangeCrew: 'Sophie Green', blackHelm: 'Liam Harper', blackCrew: 'Emily Carter', ospreyHelm: 'Noah Walker', ospreyCrew1: 'Isla Bennett', ospreyCrew2: 'Ella Morgan', shore: 'Henry Cole', support1: 'Mia Clarke', results: 'Sophie Green' },
 ]
 
+const grubRota = [
+  { date: 'Sun 10 Jan', headChef: 'Amelia Grant', pot1: 'Ben Fraser', pot2: 'Lucy Quinn', pot3: 'Oscar Bell', kitchen1: 'Maya Shaw', kitchen2: 'Daniel Woods' },
+  { date: 'Sun 17 Jan', headChef: 'Chloe Martin', pot1: 'Finn Roberts', pot2: 'Zoe Collins', pot3: 'Adam King', kitchen1: 'Niamh Scott', kitchen2: 'Leo Harris' },
+  { date: 'Sun 24 Jan', headChef: 'Holly Evans', pot1: 'Max Wilson', pot2: 'Eva Lewis', pot3: 'Harry Moore', kitchen1: 'Freya Adams', kitchen2: 'Jacob Hall' },
+  { date: 'Sun 31 Jan', headChef: 'Charlotte Young', pot1: 'Archie Cox', pot2: 'Poppy Ward', pot3: 'Theo Baker', kitchen1: 'Grace Allen', kitchen2: 'Sam Mitchell' },
+  { date: 'Sun 7 Feb', headChef: 'Ruby Phillips', pot1: 'Ethan Clarke', pot2: 'Alice Murphy', pot3: 'George Price', kitchen1: 'Lily Cooper', kitchen2: 'Ryan Turner' },
+]
+
 function Nav({ page, setPage }) {
   const [open, setOpen] = useState(false)
   const navigate = (next) => {
@@ -36,6 +44,7 @@ function Nav({ page, setPage }) {
       <nav className={open ? 'nav open' : 'nav'} aria-label="Main navigation">
         <button className={page === 'race' ? 'active' : ''} onClick={() => navigate('race')}>Race information</button>
         <button className={page === 'rota' ? 'active' : ''} onClick={() => navigate('rota')}>Duty rota</button>
+        <button className={page === 'grub' ? 'active' : ''} onClick={() => navigate('grub')}>Grub</button>
         <a href="https://www.edyc.co.uk" target="_blank" rel="noreferrer">EDYC website</a>
       </nav>
     </header>
@@ -117,13 +126,49 @@ function Rota() {
   )
 }
 
+function Grub() {
+  return (
+    <main className="page">
+      <section className="hero-panel compact">
+        <p className="eyebrow">2027 Winter Series</p>
+        <h1>Grub</h1>
+        <p className="subtitle">Kitchen duty allocations for each race Sunday</p>
+      </section>
+      <section className="content-card rota-card">
+        <div className="table-wrap">
+          <table className="rota-table grub-table">
+            <thead><tr><th>Date</th><th>Head Chef</th><th>Pot one cook</th><th>Pot two cook</th><th>Pot three cook</th><th>Kitchen duty 1</th><th>Kitchen duty 2</th></tr></thead>
+            <tbody>{grubRota.map((row) => (
+              <tr key={row.date}><td><strong>{row.date}</strong></td>
+                <td>{row.headChef}</td>
+                <td>{row.pot1}</td>
+                <td>{row.pot2}</td>
+                <td>{row.pot3}</td>
+                <td>{row.kitchen1}</td>
+                <td>{row.kitchen2}</td>
+              </tr>
+            ))}</tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  )
+}
+
 function App() {
-  const [page, setPage] = useState(() => window.location.hash === '#rota' ? 'rota' : 'race')
-  useEffect(() => { window.location.hash = page === 'rota' ? '#rota' : '#race-info' }, [page])
+  const [page, setPage] = useState(() => {
+    if (window.location.hash === '#rota') return 'rota'
+    if (window.location.hash === '#grub') return 'grub'
+    return 'race'
+  })
+  useEffect(() => {
+    const hash = page === 'rota' ? '#rota' : page === 'grub' ? '#grub' : '#race-info'
+    window.location.hash = hash
+  }, [page])
   return (
     <>
       <Nav page={page} setPage={setPage} />
-      {page === 'race' ? <RaceInfo /> : <Rota />}
+      {page === 'race' ? <RaceInfo /> : page === 'rota' ? <Rota /> : <Grub />}
       <footer><span>East Down Yacht Club</span><a href="https://www.edyc.co.uk" target="_blank" rel="noreferrer">edyc.co.uk</a></footer>
     </>
   )
