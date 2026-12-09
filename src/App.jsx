@@ -46,27 +46,10 @@ function RaceInfo() {
     <main className="page">
       <section className="hero-panel">
         <p className="eyebrow">2027 Winter Series</p>
-        <h1>Icicles</h1>
+        <h1>EDYC Icicles 2027</h1>
         <p className="subtitle">Sunday 10 January – Sunday 7 February</p>
       </section>
 
-      <section className="summary-grid" aria-label="Race schedule">
-        <article className="summary-card">
-          <span>High water</span>
-          <strong>Weekly</strong>
-          <small>See the race schedule below</small>
-        </article>
-        <article className="summary-card">
-          <span>Race start</span>
-          <strong>Weekly</strong>
-          <small>See the race schedule below</small>
-        </article>
-        <article className="summary-card">
-          <span>Racing dates</span>
-          <strong>5 Sundays</strong>
-          <small>East Down Yacht Club</small>
-        </article>
-      </section>
 
       <section className="content-card schedule-card">
         <div className="section-heading">
